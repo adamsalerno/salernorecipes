@@ -180,7 +180,8 @@
       "In the same skillet, add the apple cider and brown sugar and cook until reduced by about half to a thick, syrupy glaze. Stir in the mustard and season with salt and pepper.",
       "Pour the glaze over the pork chops to serve."
     ],
-    "notes": "Serves 4, about 25 minutes. Scrape up the brown bits when making the sauce for the most flavor. Good with rice and green beans. The source doesn't say how long to cook the chops through (4 minutes per side is for browning); check for 145°F."
+    "notes": "Serves 4, about 25 minutes. Scrape up the brown bits when making the sauce for the most flavor. Good with rice and green beans. The source doesn't say how long to cook the chops through (4 minutes per side is for browning); check for 145°F.",
+    "warning": "⚠️ USE CANOLA OIL, NOT EXTRA VIRGIN OLIVE OIL! If your pork chops are thick, olive oil smokes too much at this heat and will set off the smoke detectors. Canola oil has a higher smoke point and helps prevent this."
   },
   {
     "id": "authentic-mexican-rice",
@@ -2427,7 +2428,7 @@
   },
   {
     "id": "stuffed-pepper-soup",
-    "title": "Stuffed Pepper Soup",
+    "title": "Stuffed Red Pepper Soup",
     "source": "",
     "categories": [
       "Soups",
