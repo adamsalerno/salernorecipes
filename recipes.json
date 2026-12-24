@@ -3743,5 +3743,55 @@
       "Remove from the oven, add the icing, and serve right away."
     ],
     "notes": "Serves 10. Prep 5 min, bake 25 to 30 min. For one tube of rolls, use 1/2 cup heavy cream. Other brands may need a different bake time."
+  },
+  {
+    "id": "crock-pot-ham",
+    "title": "Crock Pot Ham with Brown Sugar Glaze",
+    "source": "https://www.dinneratthezoo.com/crock-pot-ham/",
+    "categories": [
+      "Pork",
+      "Crockpot"
+    ],
+    "ingredients": [
+      "8 lb fully cooked spiral cut ham",
+      "1 cup brown sugar",
+      "1 cup pure maple syrup (not pancake syrup)",
+      "1 cup pineapple juice",
+      "Cooking spray",
+      "Fresh herbs, for garnish"
+    ],
+    "steps": [
+      "Coat a 7 to 8 quart crock pot with cooking spray.",
+      "Place the ham in the crock pot cut side down.",
+      "Rub the brown sugar all over the ham, then pour the maple syrup and pineapple juice over the top.",
+      "Cook on low 3 to 4 hours, until the thickest part reads 140°F.",
+      "Transfer the ham to a serving platter.",
+      "Pour the liquid from the crock pot into a medium pan and bring to a simmer over medium-high heat.",
+      "Cook 6 to 8 minutes, until just thickened.",
+      "Pour the sauce over the ham, garnish with herbs if you like, and serve."
+    ],
+    "notes": "Serves 8. Prep 5 min, cook 3 to 4 hours. For a thicker glaze, whisk 1 tbsp cornstarch with 2 tbsp cold water and add it to the pan while simmering. Apple cider can replace the pineapple juice."
+  },
+  {
+    "id": "rich-slow-cooker-hot-chocolate",
+    "title": "Rich Slow Cooker Hot Chocolate",
+    "source": "https://www.allrecipes.com/recipe/256112/rich-slow-cooker-hot-chocolate/",
+    "categories": [
+      "Drinks",
+      "Crockpot"
+    ],
+    "ingredients": [
+      "6 cups milk (whole or reduced-fat)",
+      "2 cups semisweet chocolate chips",
+      "1 can (14 oz) sweetened condensed milk",
+      "1 1/2 cups heavy whipping cream",
+      "1 teaspoon vanilla extract"
+    ],
+    "steps": [
+      "Stir the milk, chocolate chips, condensed milk, cream and vanilla together in the slow cooker.",
+      "Cover and cook on low about 2 hours, stirring occasionally, until the chocolate melts and the mixture is smooth.",
+      "Whisk before serving."
+    ],
+    "notes": "Serves 10. Topping ideas: marshmallows, whipped cream, candy canes, caramel sauce, cinnamon sticks or peppermint bark. Milk or dark chocolate chips also work."
   }
 ]
