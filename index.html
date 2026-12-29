@@ -90,6 +90,7 @@ textarea{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px soli
 </style>
 </head>
 <body>
+<div class="wrap" id="alert" role="alert"></div>
 <div class="wrap" id="app"></div>
 <script>
 // Adam's phone number for the "Send update" text, e.g. "+14145551234". Leave blank to pick the contact in Messages.
@@ -584,15 +585,35 @@ let cached = null;
 try { cached = localStorage.getItem("recipesCache"); if (cached) { recipes = clean(JSON.parse(cached)); loaded = true; } } catch (e) { cached = null; }
 
 
-fetch("recipes.json", { cache: "no-cache" })
+// recipes.json is the main list. recipes-new.json holds additions; a matching id there replaces the main entry.
+const problems = [];
+const getFile = name => fetch(name, { cache: "no-cache" })
   .then(res => { if (!res.ok) throw new Error(res.status); return res.json(); })
   .then(data => {
-    const wasLoaded = loaded, fresh = JSON.stringify(data);
-    recipes = clean(data); loaded = true; failed = false;
-    try { localStorage.setItem("recipesCache", fresh); } catch (e) {}
-    if (!wasLoaded || (fresh !== cached && !editing)) render();
+    const good = clean(data);
+    if (good.length !== data.length) problems.push(data.length - good.length + " broken recipe(s) in " + name + " were skipped.");
+    return good;
   })
-  .catch(() => { if (!loaded) { failed = true; render(); } });
+  .catch(() => { problems.push(name + " did not load."); return null; });
+
+function showProblems(usingSaved) {
+  if (!problems.length) return;
+  const note = usingSaved ? " Showing the copy saved on this phone." : "";
+  document.getElementById("alert").innerHTML = `<div class="warn">${esc(problems.join(" ") + note)} Tap \u21bb to try again, or tell Adam.</div>`;
+}
+
+Promise.all([getFile("recipes.json"), getFile("recipes-new.json")]).then(([main, added]) => {
+  const complete = main && added;
+  // If a file failed, keep a saved copy rather than replace it with a partial list.
+  if (!complete && cached) { showProblems(true); return; }
+  if (!main && !added) { showProblems(false); failed = true; render(); return; }
+  showProblems(false);
+  const merged = [...new Map([...(main || []), ...(added || [])].map(r => [r.id, r])).values()];
+  const wasLoaded = loaded, fresh = JSON.stringify(merged);
+  recipes = merged; loaded = true; failed = false;
+  if (complete) { try { localStorage.setItem("recipesCache", fresh); } catch (e) {} }
+  if (!wasLoaded || (fresh !== cached && !editing)) render();
+});
 render();
 </script>
 </body>
